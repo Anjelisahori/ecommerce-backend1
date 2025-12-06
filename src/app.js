@@ -7,8 +7,13 @@ const app = express();
 // =============================================
 // MIDDLEWARES
 // =============================================
+
+// Define el origen permitido usando la variable de entorno FRONTEND_URL.
+// En producción, Render deberá configurarse con la URL de Vercel.
+const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: allowedOrigin,
   credentials: true
 }));
 
@@ -78,9 +83,9 @@ app.listen(PORT, () => {
   console.log(`
     ╔═══════════════════════════════════════╗
     ║   🚀 SERVIDOR CORRIENDO               ║
-    ║   📍 Puerto: ${PORT}                     ║
-    ║   🌍 Entorno: ${process.env.NODE_ENV || 'development'}      ║
-    ║   🔗 URL: http://localhost:${PORT}       ║
+    ║   📍 Puerto: ${PORT}                      ║
+    ║   🌍 Entorno: ${process.env.NODE_ENV || 'development'}       ║
+    ║   🔗 URL: http://localhost:${PORT}        ║
     ╚═══════════════════════════════════════╝
   `);
 });
